@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>行车记录片段归档</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>行车记录片段归档</h1>
+    </div>
+    <div class="stat" id="stat">0 个片段</div>
+  </header>
+
+  <main>
+    <section class="uploader">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="选择或拖入 MP4 文件">
+        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,.mp4,.m4v,.mov" multiple hidden />
+        <div class="dz-icon">⬆</div>
+        <div class="dz-main">点击选择，或把 MP4 文件拖到这里</div>
+        <div class="dz-sub">上传后自动校验并入库；moov 在末尾的片段会自动以 moov 前置的方式提供播放与下载。</div>
+      </div>
+      <ul id="queue" class="queue"></ul>
+    </section>
+
+    <section class="clips">
+      <div class="clips-head">
+        <h2>已归档片段</h2>
+        <button id="refresh" class="ghost" type="button">刷新</button>
+      </div>
+      <div id="empty" class="empty hidden">还没有片段。上传一段行车记录仪导出的 MP4 开始吧。</div>
+      <ul id="clipList" class="clip-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="playerDialog" class="player-dialog">
+    <div class="player-head">
+      <div class="player-title" id="playerTitle">片段</div>
+      <div class="player-actions">
+        <a id="playerDownload" class="btn primary" href="#" download>下载</a>
+        <button id="playerClose" class="btn" type="button">关闭</button>
+      </div>
+    </div>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="player-meta" id="playerMeta"></div>
+  </dialog>
+
+  <template id="clipTemplate">
+    <li class="clip">
+      <div class="clip-icon">▶</div>
+      <div class="clip-body">
+        <div class="clip-name"></div>
+        <div class="clip-sub"></div>
+        <div class="clip-badges"></div>
+      </div>
+      <div class="clip-actions">
+        <button class="btn play" type="button">播放</button>
+        <a class="btn dl" href="#" download>下载</a>
+        <button class="btn danger del" type="button">删除</button>
+      </div>
+    </li>
+  </template>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

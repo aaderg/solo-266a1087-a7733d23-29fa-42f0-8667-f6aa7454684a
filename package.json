@@ -1,0 +1,17 @@
+{
+  "name": "dashcam-clip-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MP4 clip archive with faststart streaming, byte-identical downloads and transactional storage",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
